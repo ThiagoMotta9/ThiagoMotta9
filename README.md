@@ -1,56 +1,59 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,100:003B5C&height=180&text=Thiago%20Motta&fontSize=55&fontColor=FFFFFF&fontAlignY=40&desc=BLUE%20TEAM%20%7C%20SECURITY%20OPERATIONS&descSize=18&descAlignY=70&descColor=00D9FF" alt="Thiago Motta - Blue Team and Security Operations"/>
+<img src="./banner.png" width="100%" alt="Thiago Motta — Blue Team | Security Operations"/>
 
 <br>
 <br>
 
-![Blue Team](https://img.shields.io/badge/Blue_Team-0078D4?style=for-the-badge&logoColor=white)
+![Blue Team](https://img.shields.io/badge/Blue_Team-0078D4?style=for-the-badge)
 ![SOC](https://img.shields.io/badge/SOC-0D1117?style=for-the-badge)
 ![SIEM](https://img.shields.io/badge/SIEM-005A8B?style=for-the-badge)
 ![Detection](https://img.shields.io/badge/Threat_Detection-0D1117?style=for-the-badge)
 
+<br>
+
+[About Me](#about-me) •
+[Projects](#projects) •
+[Detection Cases](#-detection_cases) •
+[Toolkit](#-toolkit) •
+[Learning](#-currently_learning)
+
 </div>
+
+---
+
+<a name="about-me"></a>
 
 ## 👨‍💻 `whoami`
 
-```bash
-$ whoami
-Thiago Motta
-
-$ location
-São Paulo, Brazil
-
-$ focus
-Blue Team | SOC | Defensive Cybersecurity
-
-$ objective
-Entry-level SOC Analyst
+```yaml
+name: Thiago Motta
+location: São Paulo, Brazil
+focus: Blue Team & Security Operations
+career_goal: SOC Analyst | Tier 1
 ```
 
 I'm transitioning into cybersecurity after two years as a
 front-end development intern at Brazil's National Institute
 for Space Research (INPE).
 
-My current focus is developing practical skills in security
-monitoring, log analysis, threat detection and incident
-investigation through hands-on cybersecurity labs.
+I build hands-on security labs to develop practical skills
+in **security monitoring, threat detection, log analysis
+and incident investigation**.
 
-This GitHub profile is where I document my technical projects,
-detection rules, configurations and investigation findings.
-
----
+My portfolio documents detection rules, technical
+configurations, validation results and investigation findings.
 
 ## 🎓 `education`
 
-**Systems Analysis and Development**
-
+**Systems Analysis and Development**  
 Fatec Cruzeiro — São Paulo, Brazil
 
 - Academic coursework completed.
-- Two years of internship experience at INPE.
 
 ---
+
+<a name="projects"></a>
 
 ## 🛡️ `featured_projects`
 
