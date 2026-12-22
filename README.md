@@ -13,6 +13,7 @@
 <br>
 
 [About Me](#about-me) •
+[Certifications](#certifications) •
 [Projects](#projects) •
 [Detection Cases](#-detection_cases) •
 [Toolkit](#-toolkit) •
@@ -50,6 +51,29 @@ configurations, validation results and investigation findings.
 Fatec Cruzeiro — São Paulo, Brazil
 
 - Academic coursework completed.
+
+---
+<a name="certifications"></a>
+
+## 🏆 `certifications`
+
+<div align="center">
+
+<a href="https://learn.microsoft.com/api/credentials/share/pt-br/THIAGODEOLIVEIRAMOTTA-9095/2683A2892F052010?sharingId=E096D240480C8E56">
+  <img src="https://learn.microsoft.com/media/learn/certification/badges/microsoft-certified-fundamentals-badge.svg" width="130" alt="Microsoft Certified: Azure Fundamentals"/>
+</a>
+
+<br>
+
+**Microsoft Certified: Azure Fundamentals**
+
+`AZ-900`
+
+Issued by Microsoft • April 2026
+
+[Verify Credential ↗](https://learn.microsoft.com/api/credentials/share/pt-br/THIAGODEOLIVEIRAMOTTA-9095/2683A2892F052010?sharingId=E096D240480C8E56)
+
+</div>
 
 ---
 
