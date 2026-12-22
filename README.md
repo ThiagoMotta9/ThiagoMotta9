@@ -17,6 +17,7 @@
 [Projects](#projects) •
 [Detection Cases](#-detection_cases) •
 [Toolkit](#-toolkit) •
+[Training](#training) •
 [Learning](#-currently_learning)
 
 </div>
@@ -53,6 +54,7 @@ Fatec Cruzeiro — São Paulo, Brazil
 - Academic coursework completed.
 
 ---
+
 <a name="certifications"></a>
 
 ## 🏆 `certifications`
@@ -161,6 +163,39 @@ grouped and identified independently.
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+---
+
+<a name="training"></a>
+
+## 📖 `training`
+
+<div align="center">
+
+### Cisco Networking Academy
+
+<a href="https://www.credly.com/badges/4f7460e4-bb32-406f-9117-72adcb7a4539/public_url">
+  <img src="https://images.credly.com/size/340x340/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png" width="115" alt="Introduction to Cybersecurity" title="Introduction to Cybersecurity"/>
+</a>
+&nbsp;&nbsp;
+<a href="https://www.credly.com/badges/9244d493-f0c4-46ea-8b26-bf60b9ddea1b/public_url">
+  <img src="https://images.credly.com/size/340x340/images/5bdd6a39-3e03-4444-9510-ecff80c9ce79/image.png" width="115" alt="Networking Basics" title="Networking Basics"/>
+</a>
+&nbsp;&nbsp;
+<a href="https://www.credly.com/badges/3438c53e-51fc-4d9f-85d8-79708323e1fe/public_url">
+  <img src="https://images.credly.com/size/340x340/images/88316fe8-5651-4e61-a6be-5be1558f049e/image.png" width="115" alt="Networking Devices and Initial Configuration" title="Networking Devices and Initial Configuration"/>
+</a>
+&nbsp;&nbsp;
+<a href="https://www.credly.com/badges/e9a1ed02-4aa1-49df-b1d7-eb85ec6f8dde/public_url">
+  <img src="https://images.credly.com/size/340x340/images/49c099bd-8542-4f48-8c03-f21799dcaf51/image.png" width="115" alt="Network Addressing and Basic Troubleshooting" title="Network Addressing and Basic Troubleshooting"/>
+</a>
+
+<br>
+<br>
+
+*Click any badge to verify the credential on Credly.*
+
+</div>
 
 ---
 
