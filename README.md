@@ -15,7 +15,7 @@
 [About Me](#about-me) •
 [Certifications](#certifications) •
 [Projects](#projects) •
-[Detection Cases](#-detection_cases) •
+[Detection Cases](#cases) •
 [Toolkit](#-toolkit) •
 [Training](#training) •
 [Learning](#-currently_learning)
@@ -39,12 +39,9 @@ I'm transitioning into cybersecurity after two years as a
 front-end development intern at Brazil's National Institute
 for Space Research (INPE).
 
-I build hands-on security labs to develop practical skills
-in **security monitoring, threat detection, log analysis
-and incident investigation**.
+I'm looking for my first **Tier 1 SOC analyst** role. In my [SOC homelab](#projects), I investigate Windows and Linux events, test detection rules and document what the evidence supports.
 
-My portfolio documents detection rules, technical
-configurations, validation results and investigation findings.
+[Browse detection cases](#cases) · [Investigate a file change](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/03-file-integrity-monitoring/README.md) · [Explore a monitoring gap](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/documentation/wazuh-ingestion-incident/README.md)
 
 ## 🎓 `education`
 
@@ -88,55 +85,34 @@ Issued by Microsoft • April 2026
 ![Status](https://img.shields.io/badge/Status-In_Progress-00A86B?style=flat-square)
 ![Category](https://img.shields.io/badge/Category-Blue_Team-0078D4?style=flat-square)
 
-A hands-on Security Operations Center lab designed to
-develop practical experience in security monitoring,
-event correlation and alert investigation.
+I run Wazuh on Ubuntu Server in VirtualBox and monitor two endpoints, **Windows 11** and **Linux Mint**. I use OpenSearch to investigate events and test alerts against controlled activity.
 
-**Implemented capabilities**
+**[Explore the lab architecture](https://github.com/ThiagoMotta9/soc-homelab-wazuh)** · [Kali Linux test VM on QEMU/KVM](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/documentation/kali-linux/README.md)
 
-- Centralized security monitoring with Wazuh.
-- Windows endpoint monitoring.
-- Sysmon telemetry collection.
-- Windows Security Event Log analysis.
-- Custom detection monitors and alert triggers.
-- Detection validation and technical documentation.
-
-**Technology stack**
-
-`Wazuh` `OpenSearch` `Sysmon` `Windows 11`
-`Ubuntu Server` `VirtualBox` `PowerShell`
-
-[Explore repository →](https://github.com/ThiagoMotta9/soc-homelab-wazuh)
-
----
+<a name="cases"></a>
 
 ## 🔎 `detection_cases`
 
-| ID | Detection | Status |
-|:---|:---|:---|
-| SOC-HL-001 | [Multiple Failed Logons](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/01-deteccao-multiplas-falhas-autenticacao/README.md) | 🟢 Validated |
+| Case | Investigation | Findings |
+| --- | --- | --- |
+| SOC-HL-003 | [File integrity and attribution](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/03-file-integrity-monitoring/README.md) | Wazuh Who-data identified the acting account, executable and process ID for all three operations on a test file. I correlated the PowerShell process with Sysmon. |
+| SOC-HL-002 | [Encoded PowerShell](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/02-suspicious-powershell/README.md) | The filter matched the encoded test and excluded the conventional command. I traced a separate alert to an authorized test and documented a command-line indexing gap. |
+| SOC-HL-001 | [Multiple failed logons](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/01-deteccao-multiplas-falhas-autenticacao/README.md) | I confirmed that the monitor grouped failures by endpoint, account and source IP. Three failures in 30 minutes triggered an alert. |
 
 <details>
-<summary><b>SOC-HL-001 — Detection overview</b></summary>
+<summary><b>Investigations beyond the alert rules</b></summary>
 
-<br>
+- **[Linux authentication](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/documentation/linux-endpoint/README.md)** — I separated one failed `sudo` authentication from two AppArmor denials by comparing the event sources.
+- **[Missing Wazuh events](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/documentation/wazuh-ingestion-incident/README.md)** — Both agents appeared active while recent events were missing. I compared indexed timestamps, found repeated HTTP 503 errors in the manager logs and checked recovery on both endpoints.
 
-| Parameter | Value |
-|---|---|
-| Data source | Windows Security Logs |
-| Event ID | 4625 |
-| SIEM | Wazuh |
-| Detection engine | OpenSearch Alerting |
-| Threshold | 3 or more failures |
-| Time window | 30 minutes |
-| Grouping | Endpoint, account and source IP |
+</details>
 
-Validated the detection using two separate test accounts,
-confirming that authentication failures were correctly
-grouped and identified independently.
+<details>
+<summary><b>SOC-HL-001 — Monitor configuration and validation</b></summary>
 
-[Detection configuration](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/01-deteccao-multiplas-falhas-autenticacao/configurations/monitor.json) ·
-[Validation results](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/01-deteccao-multiplas-falhas-autenticacao/README.md#8-validation-and-results)
+I reviewed Windows Security event `4625` and tested the OpenSearch monitor with two accounts. Each account produced a separate group of three authentication failures.
+
+[Detection configuration](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/01-deteccao-multiplas-falhas-autenticacao/configurations/monitor.json) · [Validation results](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/01-deteccao-multiplas-falhas-autenticacao/README.md#8-validation-and-results)
 
 </details>
 
@@ -149,6 +125,8 @@ grouped and identified independently.
 ![Wazuh](https://img.shields.io/badge/Wazuh-005EA8?style=for-the-badge)
 ![OpenSearch](https://img.shields.io/badge/OpenSearch-005EB8?style=for-the-badge&logo=opensearch&logoColor=white)
 ![Sysmon](https://img.shields.io/badge/Sysmon-0078D4?style=for-the-badge)
+
+**Endpoint telemetry** · Windows Security logs, Wazuh file integrity monitoring, Linux system journal, PAM and AppArmor
 
 ### Operating Systems & Virtualization
 
