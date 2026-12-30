@@ -15,7 +15,7 @@
 [About Me](#about-me) •
 [Certifications](#certifications) •
 [Projects](#projects) •
-[Detection Cases](#cases) •
+[Case Studies](#cases) •
 [Toolkit](#-toolkit) •
 [Training](#training) •
 [Learning](#-currently_learning)
@@ -39,9 +39,9 @@ I'm transitioning into cybersecurity after two years as a
 front-end development intern at Brazil's National Institute
 for Space Research (INPE).
 
-I'm looking for my first **Tier 1 SOC analyst** role. In my [SOC homelab](#projects), I investigate Windows and Linux events, test detection rules and document what the evidence supports.
+I'm looking for my first **Tier 1 SOC analyst** role. In my [SOC homelab](#projects), I investigated Windows and Linux events, tested detection rules and analyzed packet captures across **five case studies**.
 
-[Browse detection cases](#cases) · [Investigate a file change](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/03-file-integrity-monitoring/README.md) · [Explore a monitoring gap](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/documentation/wazuh-ingestion-incident/README.md)
+[Browse all five cases](#cases) · [Investigate a file change](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/03-file-integrity-monitoring/README.md) · [Explore a monitoring gap](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/documentation/wazuh-ingestion-incident/README.md)
 
 ## 🎓 `education`
 
@@ -82,7 +82,7 @@ Issued by Microsoft • April 2026
 
 ### [SOC Homelab — Wazuh](https://github.com/ThiagoMotta9/soc-homelab-wazuh)
 
-![Status](https://img.shields.io/badge/Status-In_Progress-00A86B?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Completed-00A86B?style=flat-square)
 ![Category](https://img.shields.io/badge/Category-Blue_Team-0078D4?style=flat-square)
 
 I run Wazuh on Ubuntu Server in VirtualBox and monitor two endpoints, **Windows 11** and **Linux Mint**. I use OpenSearch to investigate events and test alerts against controlled activity.
@@ -91,10 +91,12 @@ I run Wazuh on Ubuntu Server in VirtualBox and monitor two endpoints, **Windows 
 
 <a name="cases"></a>
 
-## 🔎 `detection_cases`
+## 🔎 `case_studies`
 
 | Case | Investigation | Findings |
 | --- | --- | --- |
+| SOC-HL-005 | [Network traffic analysis](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/05-network-traffic-analysis/README.md) | I analyzed 188 frames across three captures, identified DNS refusals and reconstructed an HTTP exchange from the TCP handshake through connection closure. |
+| SOC-HL-004 | [Linux privilege investigation](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/04-linux-privilege-investigation/README.md) | I correlated failed sudo attempts with subsequent root execution by host and account. All eight logic tests passed, and synthetic events triggered one alert. |
 | SOC-HL-003 | [File integrity and attribution](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/03-file-integrity-monitoring/README.md) | Wazuh Who-data identified the acting account, executable and process ID for all three operations on a test file. I correlated the PowerShell process with Sysmon. |
 | SOC-HL-002 | [Encoded PowerShell](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/02-suspicious-powershell/README.md) | The filter matched the encoded test and excluded the conventional command. I traced a separate alert to an authorized test and documented a command-line indexing gap. |
 | SOC-HL-001 | [Multiple failed logons](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/01-deteccao-multiplas-falhas-autenticacao/README.md) | I confirmed that the monitor grouped failures by endpoint, account and source IP. Three failures in 30 minutes triggered an alert. |
@@ -128,12 +130,21 @@ I reviewed Windows Security event `4625` and tested the OpenSearch monitor with 
 
 **Endpoint telemetry** · Windows Security logs, Wazuh file integrity monitoring, Linux system journal, PAM and AppArmor
 
+### Network Traffic Analysis
+
+![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
+![TShark](https://img.shields.io/badge/TShark-005A8B?style=for-the-badge)
+
+I captured and filtered ICMP, ARP, DNS and TCP/HTTP traffic on an isolated libvirt network, followed TCP streams and verified PCAPNG files against a SHA-256 manifest.
+
 ### Operating Systems & Virtualization
 
 ![Windows](https://img.shields.io/badge/Windows-0078D4?style=for-the-badge)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![VirtualBox](https://img.shields.io/badge/VirtualBox-183A61?style=for-the-badge&logo=virtualbox&logoColor=white)
+![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
+![QEMU/KVM](https://img.shields.io/badge/QEMU%2FKVM-005A8B?style=for-the-badge)
 
 ### Scripting & Development
 
