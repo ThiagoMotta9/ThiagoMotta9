@@ -8,6 +8,7 @@
 ![Blue Team](https://img.shields.io/badge/Blue_Team-0078D4?style=for-the-badge)
 ![SOC](https://img.shields.io/badge/SOC-0D1117?style=for-the-badge)
 ![SIEM](https://img.shields.io/badge/SIEM-005A8B?style=for-the-badge)
+![SOAR](https://img.shields.io/badge/SOAR-086555?style=for-the-badge)
 ![Detection](https://img.shields.io/badge/Threat_Detection-0D1117?style=for-the-badge)
 
 <br>
@@ -41,7 +42,7 @@ for Space Research (INPE).
 
 I'm looking for my first **Tier 1 SOC analyst** role. In my [SOC homelab](#projects), I investigated Windows and Linux events, tested detection rules and analyzed packet captures across **five case studies**.
 
-[Browse all five cases](#cases) · [Investigate a file change](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/03-file-integrity-monitoring/README.md) · [Explore a monitoring gap](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/documentation/wazuh-ingestion-incident/README.md)
+[Read my analyst report](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/01-deteccao-multiplas-falhas-autenticacao/report.md) · [Browse all five cases](#cases) · [Investigate a file change](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/03-file-integrity-monitoring/README.md) · [Explore a monitoring gap](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/documentation/wazuh-ingestion-incident/README.md)
 
 ## 🎓 `education`
 
@@ -82,12 +83,14 @@ Issued by Microsoft • April 2026
 
 ### [SOC Homelab — Wazuh](https://github.com/ThiagoMotta9/soc-homelab-wazuh)
 
-![Status](https://img.shields.io/badge/Status-Completed-00A86B?style=flat-square)
+![Status](https://img.shields.io/badge/Case_studies-5_published-00A86B?style=flat-square)
 ![Category](https://img.shields.io/badge/Category-Blue_Team-0078D4?style=flat-square)
 
 I run Wazuh on Ubuntu Server in VirtualBox and monitor two endpoints, **Windows 11** and **Linux Mint**. I use OpenSearch to investigate events and test alerts against controlled activity.
 
-**[Explore the lab architecture](https://github.com/ThiagoMotta9/soc-homelab-wazuh)** · [Kali Linux test VM on QEMU/KVM](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/documentation/kali-linux/README.md)
+I connected Wazuh to **Shuffle Cloud and Slack**. A scheduled lab monitor sent a synthetic alert through the workflow. I also replayed historical Windows data to verify how the parser handled IPv6.
+
+**[See the workflow and delivery evidence](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/documentation/shuffle-slack/README.md)** · **[Explore the lab architecture](https://github.com/ThiagoMotta9/soc-homelab-wazuh)** · [Kali Linux test VM on QEMU/KVM](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/documentation/kali-linux/README.md)
 
 <a name="cases"></a>
 
@@ -112,7 +115,7 @@ I run Wazuh on Ubuntu Server in VirtualBox and monitor two endpoints, **Windows 
 <details>
 <summary><b>SOC-HL-001 — Monitor configuration and validation</b></summary>
 
-I reviewed Windows Security event `4625` and tested the OpenSearch monitor with two accounts. Each account produced a separate group of three authentication failures.
+I reviewed Windows Security event `4625` and tested the OpenSearch monitor with two accounts. In one 30-minute window, one account had two findings and the other had three. Only the second met the threshold.
 
 [Detection configuration](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/01-deteccao-multiplas-falhas-autenticacao/configurations/monitor.json) · [Validation results](https://github.com/ThiagoMotta9/soc-homelab-wazuh/blob/main/cases/01-deteccao-multiplas-falhas-autenticacao/README.md#8-validation-and-results)
 
@@ -129,6 +132,10 @@ I reviewed Windows Security event `4625` and tested the OpenSearch monitor with 
 ![Sysmon](https://img.shields.io/badge/Sysmon-0078D4?style=for-the-badge)
 
 **Endpoint telemetry** · Windows Security logs, Wazuh file integrity monitoring, Linux system journal, PAM and AppArmor
+
+### Alert automation
+
+**Shuffle Cloud · Slack · JSON · Mustache** — I grouped failures by endpoint, account and IP, routed alerts by severity and added investigation steps to each message.
 
 ### Network Traffic Analysis
 
